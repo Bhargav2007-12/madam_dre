@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A girl on a ferris wheel, ice cream in hand, city lights below — The Journey, Chapter III.">
+  <title>Ferris Dreams | The Journey</title>
+  <link rel="stylesheet" href="css/style.css">
+  <noscript><style>img { opacity: 1 !important; }</style></noscript>
+</head>
+<body class="page-ferris">
+
+  <div class="page-overlay" id="pageOverlay"></div>
+
+  <!-- ====== NAVBAR ====== -->
+  <nav class="navbar" id="navbar" aria-label="Main Navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <span class="brand-icon" aria-hidden="true">✦</span>
+        <span>The Journey</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu" role="list">
+        <li><a href="index.html"  class="nav-item">Midnight Friends</a></li>
+        <li><a href="page2.html" class="nav-item">Santa's Gift</a></li>
+        <li><a href="page3.html" class="nav-item">Ferris Dreams</a></li>
+        <li><a href="page4.html" class="nav-item">Sacred Gaya</a></li>
+        <li><a href="page5.html" class="nav-item">Kedarnath</a></li>
+        <li><a href="page6.html" class="nav-item">Shirdi</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <section class="hero" id="hero" aria-labelledby="heroTitle">
+    <canvas id="lightsCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-bg"
+         style="background-image: url('https://images.pexels.com/photos/1534548/pexels-photo-1534548.jpeg?auto=compress&cs=tinysrgb&w=1920');"
+         role="img" aria-label="Colorful long-exposure illuminated Ferris wheel at night"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <!-- Ferris Wheel SVG Decoration -->
+    <div class="ferris-wheel-container" aria-hidden="true">
+      <svg viewBox="0 0 250 320" class="ferris-wheel-svg" xmlns="http://www.w3.org/2000/svg">
+        <!-- Ground support -->
+        <line x1="65"  y1="220" x2="20"  y2="308" stroke="rgba(34,211,238,0.35)" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="185" y1="220" x2="230" y2="308" stroke="rgba(34,211,238,0.35)" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="16"  y1="308" x2="234" y2="308" stroke="rgba(34,211,238,0.30)" stroke-width="2"   stroke-linecap="round"/>
+        <!-- Axle post -->
+        <line x1="125" y1="120" x2="125" y2="220" stroke="rgba(34,211,238,0.35)" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Rotating group -->
+        <g class="wheel-group">
+          <!-- Outer ring -->
+          <circle cx="125" cy="120" r="100" fill="none" stroke="rgba(34,211,238,0.55)" stroke-width="2.5"/>
+          <!-- Inner ring -->
+          <circle cx="125" cy="120" r="62"  fill="none" stroke="rgba(34,211,238,0.22)" stroke-width="1.5"/>
+          <!-- Spokes (8) -->
+          <line x1="125" y1="20" x2="125" y2="220" stroke="rgba(34,211,238,0.32)" stroke-width="1.5"/>
+          <line x1="25"  y1="120" x2="225" y2="120" stroke="rgba(34,211,238,0.32)" stroke-width="1.5"/>
+          <line x1="54"  y1="49"  x2="196" y2="191" stroke="rgba(34,211,238,0.32)" stroke-width="1.5"/>
+          <line x1="196" y1="49"  x2="54"  y2="191" stroke="rgba(34,211,238,0.32)" stroke-width="1.5"/>
+          <!-- Cabins -->
+          <rect x="110" y="8"   width="30" height="20" rx="4" fill="rgba(34,211,238,0.8)"  stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+          <rect x="181" y="37"  width="28" height="18" rx="4" fill="rgba(232,121,249,0.8)" stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+          <rect x="213" y="111" width="28" height="18" rx="4" fill="rgba(251,191,36,0.8)"  stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+          <rect x="181" y="183" width="28" height="18" rx="4" fill="rgba(168,85,247,0.8)"  stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+          <rect x="110" y="210" width="30" height="20" rx="4" fill="rgba(34,211,238,0.8)"  stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+          <rect x="41"  y="183" width="28" height="18" rx="4" fill="rgba(232,121,249,0.8)" stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+          <rect x="9"   y="111" width="28" height="18" rx="4" fill="rgba(251,191,36,0.8)"  stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+          <rect x="41"  y="37"  width="28" height="18" rx="4" fill="rgba(168,85,247,0.8)"  stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+          <!-- Hub -->
+          <circle cx="125" cy="120" r="10" fill="rgba(34,211,238,0.85)"/>
+          <circle cx="125" cy="120" r="5"  fill="rgba(255,255,255,0.95)"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      <span class="chapter-label">Chapter III</span>
+      <h1 class="hero-title" id="heroTitle">
+        Dreams Above<br>the <em>City</em>
+      </h1>
+      <p class="hero-quote">"Happiness lives in little moments."</p>
+    </div>
+    <div class="scroll-indicator" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- ====== STORY SECTION ====== -->
+  <section class="story-section" aria-labelledby="storyHeading">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-text reveal">
+          <span class="story-eyebrow">Above the World</span>
+          <h2 class="story-heading" id="storyHeading">
+            Suspended in<br>a moment of <em>joy</em>
+          </h2>
+          <p class="story-body">
+            Sixty metres above the city, wind brushing her hair, ice cream
+            in her hand and the entire carnival glittering below — she understood
+            Ferris wheels. Life moves in circles. Sometimes you're at the bottom,
+            sometimes at the very top. But the view up here? Always worth it.
+          </p>
+          <p class="story-body">
+            In this cabin, time slowed down. The world shrank to fairy lights and
+            laughter, and she felt something rare: the weightless freedom of existing
+            completely inside a single perfect moment.
+          </p>
+        </div>
+        <div class="story-visual reveal-right reveal-delay-2">
+          <div class="glass-image-card">
+            <img
+              src="https://images.pexels.com/photos/4967201/pexels-photo-4967201.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="Happy Asian woman smiling with ice cream cone against a bright sky"
+              loading="lazy">
+          </div>
+          <div class="visual-glow" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== QUOTE BANNER ====== -->
+  <div class="quote-banner" role="blockquote">
+    <div class="container">
+      <p class="quote-text reveal">
+        "Life is not measured by the number of breaths we take,<br>but by the moments that take our breath away."
+      </p>
+      <span class="quote-attr reveal reveal-delay-2">— Maya Angelou</span>
+    </div>
+  </div>
+
+  <!-- ====== GALLERY ====== -->
+  <section class="gallery-section" aria-labelledby="galleryTitle">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="section-eyebrow">Carnival Lights</span>
+        <h2 class="section-title" id="galleryTitle">The night when everything sparkled</h2>
+      </header>
+      <div class="gallery-grid">
+        <div class="gallery-item reveal reveal-delay-1">
+          <img
+            src="https://images.pexels.com/photos/1534548/pexels-photo-1534548.jpeg?auto=compress&cs=tinysrgb&w=800"
+            alt="Colorful long-exposure of an illuminated Ferris wheel at night"
+            loading="lazy">
+          <div class="gallery-caption">Night carnival magic — Shukhrat Umarov on Pexels</div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-2">
+          <img
+            src="https://images.unsplash.com/photo-1648525495421-5d9d4fa2c280?auto=format&fit=crop&w=800&q=80"
+            alt="A close-up of a Ferris wheel at night with glowing lights"
+            loading="lazy">
+          <div class="gallery-caption">Up in the ferris wheel — Joel Durkee on Unsplash</div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-3">
+          <img
+            src="https://images.pexels.com/photos/4451062/pexels-photo-4451062.jpeg?auto=compress&cs=tinysrgb&w=800"
+            alt="Blurred lights of a ferris wheel at night creating a dreamy ambiance"
+            loading="lazy">
+          <div class="gallery-caption">Ice cream moments — Catalin M on Pexels</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== INFO STRIP ====== -->
+  <section class="info-section" aria-label="Story highlights">
+    <div class="container">
+      <div class="info-strip reveal">
+        <div class="info-stat">
+          <span class="info-number">60m</span>
+          <span class="info-label">Above the city</span>
+        </div>
+        <div class="info-stat">
+          <span class="info-number">1</span>
+          <span class="info-label">Perfect scoop</span>
+        </div>
+        <div class="info-stat">
+          <span class="info-number">∞</span>
+          <span class="info-label">Joy felt</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PAGE NAVIGATION ====== -->
+  <nav class="page-navigation" aria-label="Chapter Navigation">
+    <div class="page-nav-inner">
+      <div class="nav-btn-slot">
+        <a href="page2.html" class="page-nav-btn prev" aria-label="Previous chapter: Santa's Gift">
+          <span class="nav-arrow" aria-hidden="true">←</span>
+          <span class="nav-info">
+            <small>Previous Chapter</small>
+            <strong>Santa's Gift</strong>
+          </span>
+        </a>
+      </div>
+      <div class="page-dots" role="list" aria-label="Chapter indicators">
+        <a href="index.html"  class="dot" role="listitem" aria-label="Chapter 1"></a>
+        <a href="page2.html" class="dot" role="listitem" aria-label="Chapter 2"></a>
+        <a href="page3.html" class="dot active" role="listitem" aria-label="Chapter 3 (current)" aria-current="page"></a>
+        <a href="page4.html" class="dot" role="listitem" aria-label="Chapter 4"></a>
+        <a href="page5.html" class="dot" role="listitem" aria-label="Chapter 5"></a>
+        <a href="page6.html" class="dot" role="listitem" aria-label="Chapter 6"></a>
+      </div>
+      <div class="nav-btn-slot right">
+        <a href="page4.html" class="page-nav-btn next" aria-label="Next chapter: Sacred Gaya">
+          <span class="nav-info">
+            <small>Next Chapter</small>
+            <strong>Sacred Gaya</strong>
+          </span>
+          <span class="nav-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="brand-icon" aria-hidden="true">✦</span>
+        <span>The Journey</span>
+      </div>
+      <p class="footer-tagline">Stories that touch the soul</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="index.html"  class="footer-nav-item">Chapter I</a>
+        <a href="page2.html" class="footer-nav-item">Chapter II</a>
+        <a href="page3.html" class="footer-nav-item">Chapter III</a>
+        <a href="page4.html" class="footer-nav-item">Chapter IV</a>
+        <a href="page5.html" class="footer-nav-item">Chapter V</a>
+        <a href="page6.html" class="footer-nav-item">Chapter VI</a>
+      </nav>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p class="footer-copy">&copy; 2026 The Journey. An emotional storytelling experience.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
